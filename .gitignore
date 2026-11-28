@@ -1,8 +1,8 @@
 .DS_Store
 .idea/
-target/
-data/sales_dataset.csv
-data/kaggle.zip
-results/
-screenshots/
-tools/classpath.txt
+/target/
+/data/sales_dataset.csv
+/data/kaggle.zip
+/results/
+/screenshots/
+/tools/classpath.txt

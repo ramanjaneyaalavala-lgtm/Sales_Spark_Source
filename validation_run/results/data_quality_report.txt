@@ -1,0 +1,20 @@
+Rows before cleaning: 240
+Rows after cleaning: 240
+Missing or null source fields (blank and null combined):
+Transaction ID: 0
+Date: 0
+Product Category: 0
+Product Name: 0
+Units Sold: 0
+Unit Price: 0
+Total Revenue: 0
+Region: 0
+Payment Method: 0
+Invalid nonblank quantities (non-numeric or <= 0): 0
+Invalid nonblank prices (non-numeric or <= 0): 0
+Invalid nonblank dates: 0
+Duplicate transaction ID groups: 0
+Extra rows in duplicate ID groups: 0
+Cleaning: trim required fields, parse integer/decimal/date, reject invalid or incomplete rows, retain one deterministic row per ID. Original CSV preserved.
+Region is a sales region, not a store location. The source does not identify individual stores.
+Source currency is unspecified; no INR conversion was made.

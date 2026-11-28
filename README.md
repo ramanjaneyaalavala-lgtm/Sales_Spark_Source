@@ -24,4 +24,10 @@ SPARK_UI_HOLD_SECONDS=240 ./tools/run.sh
 
 The Spark UI is available at `http://localhost:4040` while the application runs. IntelliJ IDEA can import `build.sbt` for editing. The Scala source was compiled and executed on macOS arm64 with Java 11.0.30; the full run had 240 input and cleaned rows.
 
-This repository contains only source and setup files. The complete run outputs and screenshots are in a separate private repository.
+## Complete project files
+
+The executed assignment is now preserved in [`complete_project/`](complete_project/). This folder contains the original Kaggle CSV and metadata, Scala source, build file, every analytical CSV and report, full execution log, query plans, screenshots, compiled classes, and the original local run script. No file from that project was replaced during upload.
+
+The separate [`validation_run/`](validation_run/) folder preserves the outputs and compiled classes from the source-only repository's independent rerun. Its result timings differ from the original run because they were measured again. The original version of this source repository's README and ignore rules are saved in [`docs/`](docs/).
+
+For the complete assignment, start with [`complete_project/README.md`](complete_project/README.md). The full evidence repository is also retained privately as a backup.

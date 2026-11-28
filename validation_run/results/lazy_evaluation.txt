@@ -1,0 +1,3 @@
+Jobs after defining transformations, before collect(): 0
+Jobs after collect() action: 2
+Electronics result: [Electronics,34982.41]

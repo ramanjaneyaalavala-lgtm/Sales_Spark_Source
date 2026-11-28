@@ -1,0 +1,7 @@
+RDD category revenue (category, amount):
+Beauty Products,2621.90
+Books,1861.93
+Clothing,8128.93
+Electronics,34982.41
+Home Appliances,18646.16
+Sports,14326.52

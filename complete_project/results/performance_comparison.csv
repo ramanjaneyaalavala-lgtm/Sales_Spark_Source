@@ -1,0 +1,7 @@
+approach,run,elapsed_ms,input_rows
+DataFrame,1,69.991,240
+RDD,1,22.624,240
+DataFrame,2,54.903,240
+RDD,2,18.475,240
+DataFrame,3,55.223,240
+RDD,3,17.976,240

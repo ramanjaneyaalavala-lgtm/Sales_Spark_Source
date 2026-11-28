@@ -1,0 +1,301 @@
+explain(true):
+== Parsed Logical Plan ==
+'Sort ['revenue DESC NULLS LAST, 'category ASC NULLS FIRST], true
++- Aggregate [category#98], [category#98, cast(sum(sales_amount#380) as decimal(22,2)) AS revenue#658, sum(quantity_sold#110) AS units_sold#660L, count(1) AS transactions#662L]
+   +- Project [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129, cast((cast(quantity_sold#110 as decimal(10,0)) * unit_price#119) as decimal(20,2)) AS sales_amount#380]
+      +- Project [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129]
+         +- Filter (id_rank#361 = 1)
+            +- Project [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_text#100, unit_price_text#101, date_text#102, quantity_sold#110, unit_price#119, transaction_date#129, id_rank#361]
+               +- Project [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_text#100, unit_price_text#101, date_text#102, quantity_sold#110, unit_price#119, transaction_date#129, id_rank#361, id_rank#361]
+                  +- Window [row_number() windowspecdefinition(transaction_id#96, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS id_rank#361], [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST]
+                     +- Project [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_text#100, unit_price_text#101, date_text#102, quantity_sold#110, unit_price#119, transaction_date#129]
+                        +- Filter ((((((((((isnotnull(transaction_id#96) AND (length(transaction_id#96) > 0)) AND isnotnull(product_name#97)) AND (length(product_name#97) > 0)) AND isnotnull(category#98)) AND (length(category#98) > 0)) AND isnotnull(sales_region#99)) AND (length(sales_region#99) > 0)) AND (quantity_sold#110 > 0)) AND (unit_price#119 > cast(cast(0 as decimal(1,0)) as decimal(18,2)))) AND isnotnull(transaction_date#129))
+                           +- Project [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_text#100, unit_price_text#101, date_text#102, quantity_sold#110, unit_price#119, to_date(date_text#102, Some(yyyy-MM-dd), Some(UTC), false) AS transaction_date#129]
+                              +- Project [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_text#100, unit_price_text#101, date_text#102, quantity_sold#110, cast(unit_price_text#101 as decimal(18,2)) AS unit_price#119]
+                                 +- Project [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_text#100, unit_price_text#101, date_text#102, cast(quantity_text#100 as int) AS quantity_sold#110]
+                                    +- Project [trim(Transaction ID#17, None) AS transaction_id#96, trim(Product Name#20, None) AS product_name#97, trim(Product Category#19, None) AS category#98, trim(Region#24, None) AS sales_region#99, trim(Units Sold#21, None) AS quantity_text#100, trim(Unit Price#22, None) AS unit_price_text#101, trim(Date#18, None) AS date_text#102]
+                                       +- Relation [Transaction ID#17,Date#18,Product Category#19,Product Name#20,Units Sold#21,Unit Price#22,Total Revenue#23,Region#24,Payment Method#25] csv
+
+== Analyzed Logical Plan ==
+category: string, revenue: decimal(22,2), units_sold: bigint, transactions: bigint
+Sort [revenue#658 DESC NULLS LAST, category#98 ASC NULLS FIRST], true
++- Aggregate [category#98], [category#98, cast(sum(sales_amount#380) as decimal(22,2)) AS revenue#658, sum(quantity_sold#110) AS units_sold#660L, count(1) AS transactions#662L]
+   +- Project [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129, cast((cast(quantity_sold#110 as decimal(10,0)) * unit_price#119) as decimal(20,2)) AS sales_amount#380]
+      +- Project [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129]
+         +- Filter (id_rank#361 = 1)
+            +- Project [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_text#100, unit_price_text#101, date_text#102, quantity_sold#110, unit_price#119, transaction_date#129, id_rank#361]
+               +- Project [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_text#100, unit_price_text#101, date_text#102, quantity_sold#110, unit_price#119, transaction_date#129, id_rank#361, id_rank#361]
+                  +- Window [row_number() windowspecdefinition(transaction_id#96, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS id_rank#361], [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST]
+                     +- Project [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_text#100, unit_price_text#101, date_text#102, quantity_sold#110, unit_price#119, transaction_date#129]
+                        +- Filter ((((((((((isnotnull(transaction_id#96) AND (length(transaction_id#96) > 0)) AND isnotnull(product_name#97)) AND (length(product_name#97) > 0)) AND isnotnull(category#98)) AND (length(category#98) > 0)) AND isnotnull(sales_region#99)) AND (length(sales_region#99) > 0)) AND (quantity_sold#110 > 0)) AND (unit_price#119 > cast(cast(0 as decimal(1,0)) as decimal(18,2)))) AND isnotnull(transaction_date#129))
+                           +- Project [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_text#100, unit_price_text#101, date_text#102, quantity_sold#110, unit_price#119, to_date(date_text#102, Some(yyyy-MM-dd), Some(UTC), false) AS transaction_date#129]
+                              +- Project [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_text#100, unit_price_text#101, date_text#102, quantity_sold#110, cast(unit_price_text#101 as decimal(18,2)) AS unit_price#119]
+                                 +- Project [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_text#100, unit_price_text#101, date_text#102, cast(quantity_text#100 as int) AS quantity_sold#110]
+                                    +- Project [trim(Transaction ID#17, None) AS transaction_id#96, trim(Product Name#20, None) AS product_name#97, trim(Product Category#19, None) AS category#98, trim(Region#24, None) AS sales_region#99, trim(Units Sold#21, None) AS quantity_text#100, trim(Unit Price#22, None) AS unit_price_text#101, trim(Date#18, None) AS date_text#102]
+                                       +- Relation [Transaction ID#17,Date#18,Product Category#19,Product Name#20,Units Sold#21,Unit Price#22,Total Revenue#23,Region#24,Payment Method#25] csv
+
+== Optimized Logical Plan ==
+Sort [revenue#658 DESC NULLS LAST, category#98 ASC NULLS FIRST], true
++- Aggregate [category#98], [category#98, cast(sum(sales_amount#380) as decimal(22,2)) AS revenue#658, sum(quantity_sold#110) AS units_sold#660L, count(1) AS transactions#662L]
+   +- Project [category#98, quantity_sold#110, sales_amount#380]
+      +- InMemoryRelation [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129, sales_amount#380], StorageLevel(disk, memory, deserialized, 1 replicas)
+            +- AdaptiveSparkPlan isFinalPlan=true
+               +- == Final Plan ==
+                  *(3) Project [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129, cast((cast(quantity_sold#110 as decimal(10,0)) * unit_price#119) as decimal(20,2)) AS sales_amount#380]
+                  +- *(3) Filter (id_rank#361 = 1)
+                     +- Window [row_number() windowspecdefinition(transaction_id#96, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS id_rank#361], [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST]
+                        +- WindowGroupLimit [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], row_number(), 1, Final
+                           +- *(2) Sort [transaction_id#96 ASC NULLS FIRST, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], false, 0
+                              +- ShuffleQueryStage 0
+                                 +- Exchange hashpartitioning(transaction_id#96, 2), ENSURE_REQUIREMENTS, [plan_id=909]
+                                    +- WindowGroupLimit [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], row_number(), 1, Partial
+                                       +- *(1) Sort [transaction_id#96 ASC NULLS FIRST, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], false, 0
+                                          +- *(1) Project [trim(Transaction ID#17, None) AS transaction_id#96, trim(Product Name#20, None) AS product_name#97, trim(Product Category#19, None) AS category#98, trim(Region#24, None) AS sales_region#99, cast(trim(Units Sold#21, None) as int) AS quantity_sold#110, cast(trim(Unit Price#22, None) as decimal(18,2)) AS unit_price#119, cast(gettimestamp(trim(Date#18, None), yyyy-MM-dd, TimestampType, Some(UTC), false) as date) AS transaction_date#129]
+                                             +- *(1) Filter ((((((((((isnotnull(trim(Transaction ID#17, None)) AND (length(trim(Transaction ID#17, None)) > 0)) AND isnotnull(trim(Product Name#20, None))) AND (length(trim(Product Name#20, None)) > 0)) AND isnotnull(trim(Product Category#19, None))) AND (length(trim(Product Category#19, None)) > 0)) AND isnotnull(trim(Region#24, None))) AND (length(trim(Region#24, None)) > 0)) AND (cast(trim(Units Sold#21, None) as int) > 0)) AND (cast(trim(Unit Price#22, None) as decimal(18,2)) > 0.00)) AND isnotnull(cast(gettimestamp(trim(Date#18, None), yyyy-MM-dd, TimestampType, Some(UTC), false) as date)))
+                                                +- FileScan csv [Transaction ID#17,Date#18,Product Category#19,Product Name#20,Units Sold#21,Unit Price#22,Region#24] Batched: false, DataFilters: [isnotnull(trim(Transaction ID#17, None)), (length(trim(Transaction ID#17, None)) > 0), isnotnull..., Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/Volumes/Drive 1/BDA 2/Sales_Spark_Project/data/sales_dataset.csv], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<Transaction ID:string,Date:string,Product Category:string,Product Name:string,Units Sold:s...
+               +- == Initial Plan ==
+                  Project [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129, cast((cast(quantity_sold#110 as decimal(10,0)) * unit_price#119) as decimal(20,2)) AS sales_amount#380]
+                  +- Filter (id_rank#361 = 1)
+                     +- Window [row_number() windowspecdefinition(transaction_id#96, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS id_rank#361], [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST]
+                        +- WindowGroupLimit [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], row_number(), 1, Final
+                           +- Sort [transaction_id#96 ASC NULLS FIRST, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], false, 0
+                              +- Exchange hashpartitioning(transaction_id#96, 2), ENSURE_REQUIREMENTS, [plan_id=865]
+                                 +- WindowGroupLimit [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], row_number(), 1, Partial
+                                    +- Sort [transaction_id#96 ASC NULLS FIRST, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], false, 0
+                                       +- Project [trim(Transaction ID#17, None) AS transaction_id#96, trim(Product Name#20, None) AS product_name#97, trim(Product Category#19, None) AS category#98, trim(Region#24, None) AS sales_region#99, cast(trim(Units Sold#21, None) as int) AS quantity_sold#110, cast(trim(Unit Price#22, None) as decimal(18,2)) AS unit_price#119, cast(gettimestamp(trim(Date#18, None), yyyy-MM-dd, TimestampType, Some(UTC), false) as date) AS transaction_date#129]
+                                          +- Filter ((((((((((isnotnull(trim(Transaction ID#17, None)) AND (length(trim(Transaction ID#17, None)) > 0)) AND isnotnull(trim(Product Name#20, None))) AND (length(trim(Product Name#20, None)) > 0)) AND isnotnull(trim(Product Category#19, None))) AND (length(trim(Product Category#19, None)) > 0)) AND isnotnull(trim(Region#24, None))) AND (length(trim(Region#24, None)) > 0)) AND (cast(trim(Units Sold#21, None) as int) > 0)) AND (cast(trim(Unit Price#22, None) as decimal(18,2)) > 0.00)) AND isnotnull(cast(gettimestamp(trim(Date#18, None), yyyy-MM-dd, TimestampType, Some(UTC), false) as date)))
+                                             +- FileScan csv [Transaction ID#17,Date#18,Product Category#19,Product Name#20,Units Sold#21,Unit Price#22,Region#24] Batched: false, DataFilters: [isnotnull(trim(Transaction ID#17, None)), (length(trim(Transaction ID#17, None)) > 0), isnotnull..., Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/Volumes/Drive 1/BDA 2/Sales_Spark_Project/data/sales_dataset.csv], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<Transaction ID:string,Date:string,Product Category:string,Product Name:string,Units Sold:s...
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Sort [revenue#658 DESC NULLS LAST, category#98 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(revenue#658 DESC NULLS LAST, category#98 ASC NULLS FIRST, 2), ENSURE_REQUIREMENTS, [plan_id=1977]
+      +- HashAggregate(keys=[category#98], functions=[sum(sales_amount#380), sum(quantity_sold#110), count(1)], output=[category#98, revenue#658, units_sold#660L, transactions#662L])
+         +- Exchange hashpartitioning(category#98, 2), ENSURE_REQUIREMENTS, [plan_id=1974]
+            +- HashAggregate(keys=[category#98], functions=[partial_sum(sales_amount#380), partial_sum(quantity_sold#110), partial_count(1)], output=[category#98, sum#1033, isEmpty#1034, sum#1035L, count#1036L])
+               +- InMemoryTableScan [category#98, quantity_sold#110, sales_amount#380]
+                     +- InMemoryRelation [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129, sales_amount#380], StorageLevel(disk, memory, deserialized, 1 replicas)
+                           +- AdaptiveSparkPlan isFinalPlan=true
+                              +- == Final Plan ==
+                                 *(3) Project [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129, cast((cast(quantity_sold#110 as decimal(10,0)) * unit_price#119) as decimal(20,2)) AS sales_amount#380]
+                                 +- *(3) Filter (id_rank#361 = 1)
+                                    +- Window [row_number() windowspecdefinition(transaction_id#96, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS id_rank#361], [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST]
+                                       +- WindowGroupLimit [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], row_number(), 1, Final
+                                          +- *(2) Sort [transaction_id#96 ASC NULLS FIRST, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], false, 0
+                                             +- ShuffleQueryStage 0
+                                                +- Exchange hashpartitioning(transaction_id#96, 2), ENSURE_REQUIREMENTS, [plan_id=909]
+                                                   +- WindowGroupLimit [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], row_number(), 1, Partial
+                                                      +- *(1) Sort [transaction_id#96 ASC NULLS FIRST, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], false, 0
+                                                         +- *(1) Project [trim(Transaction ID#17, None) AS transaction_id#96, trim(Product Name#20, None) AS product_name#97, trim(Product Category#19, None) AS category#98, trim(Region#24, None) AS sales_region#99, cast(trim(Units Sold#21, None) as int) AS quantity_sold#110, cast(trim(Unit Price#22, None) as decimal(18,2)) AS unit_price#119, cast(gettimestamp(trim(Date#18, None), yyyy-MM-dd, TimestampType, Some(UTC), false) as date) AS transaction_date#129]
+                                                            +- *(1) Filter ((((((((((isnotnull(trim(Transaction ID#17, None)) AND (length(trim(Transaction ID#17, None)) > 0)) AND isnotnull(trim(Product Name#20, None))) AND (length(trim(Product Name#20, None)) > 0)) AND isnotnull(trim(Product Category#19, None))) AND (length(trim(Product Category#19, None)) > 0)) AND isnotnull(trim(Region#24, None))) AND (length(trim(Region#24, None)) > 0)) AND (cast(trim(Units Sold#21, None) as int) > 0)) AND (cast(trim(Unit Price#22, None) as decimal(18,2)) > 0.00)) AND isnotnull(cast(gettimestamp(trim(Date#18, None), yyyy-MM-dd, TimestampType, Some(UTC), false) as date)))
+                                                               +- FileScan csv [Transaction ID#17,Date#18,Product Category#19,Product Name#20,Units Sold#21,Unit Price#22,Region#24] Batched: false, DataFilters: [isnotnull(trim(Transaction ID#17, None)), (length(trim(Transaction ID#17, None)) > 0), isnotnull..., Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/Volumes/Drive 1/BDA 2/Sales_Spark_Project/data/sales_dataset.csv], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<Transaction ID:string,Date:string,Product Category:string,Product Name:string,Units Sold:s...
+                              +- == Initial Plan ==
+                                 Project [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129, cast((cast(quantity_sold#110 as decimal(10,0)) * unit_price#119) as decimal(20,2)) AS sales_amount#380]
+                                 +- Filter (id_rank#361 = 1)
+                                    +- Window [row_number() windowspecdefinition(transaction_id#96, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS id_rank#361], [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST]
+                                       +- WindowGroupLimit [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], row_number(), 1, Final
+                                          +- Sort [transaction_id#96 ASC NULLS FIRST, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], false, 0
+                                             +- Exchange hashpartitioning(transaction_id#96, 2), ENSURE_REQUIREMENTS, [plan_id=865]
+                                                +- WindowGroupLimit [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], row_number(), 1, Partial
+                                                   +- Sort [transaction_id#96 ASC NULLS FIRST, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], false, 0
+                                                      +- Project [trim(Transaction ID#17, None) AS transaction_id#96, trim(Product Name#20, None) AS product_name#97, trim(Product Category#19, None) AS category#98, trim(Region#24, None) AS sales_region#99, cast(trim(Units Sold#21, None) as int) AS quantity_sold#110, cast(trim(Unit Price#22, None) as decimal(18,2)) AS unit_price#119, cast(gettimestamp(trim(Date#18, None), yyyy-MM-dd, TimestampType, Some(UTC), false) as date) AS transaction_date#129]
+                                                         +- Filter ((((((((((isnotnull(trim(Transaction ID#17, None)) AND (length(trim(Transaction ID#17, None)) > 0)) AND isnotnull(trim(Product Name#20, None))) AND (length(trim(Product Name#20, None)) > 0)) AND isnotnull(trim(Product Category#19, None))) AND (length(trim(Product Category#19, None)) > 0)) AND isnotnull(trim(Region#24, None))) AND (length(trim(Region#24, None)) > 0)) AND (cast(trim(Units Sold#21, None) as int) > 0)) AND (cast(trim(Unit Price#22, None) as decimal(18,2)) > 0.00)) AND isnotnull(cast(gettimestamp(trim(Date#18, None), yyyy-MM-dd, TimestampType, Some(UTC), false) as date)))
+                                                            +- FileScan csv [Transaction ID#17,Date#18,Product Category#19,Product Name#20,Units Sold#21,Unit Price#22,Region#24] Batched: false, DataFilters: [isnotnull(trim(Transaction ID#17, None)), (length(trim(Transaction ID#17, None)) > 0), isnotnull..., Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/Volumes/Drive 1/BDA 2/Sales_Spark_Project/data/sales_dataset.csv], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<Transaction ID:string,Date:string,Product Category:string,Product Name:string,Units Sold:s...
+
+
+explain(formatted):
+== Physical Plan ==
+AdaptiveSparkPlan (31)
++- Sort (30)
+   +- Exchange (29)
+      +- HashAggregate (28)
+         +- Exchange (27)
+            +- HashAggregate (26)
+               +- InMemoryTableScan (1)
+                     +- InMemoryRelation (2)
+                           +- AdaptiveSparkPlan (25)
+                              +- == Final Plan ==
+                                 * Project (14)
+                                 +- * Filter (13)
+                                    +- Window (12)
+                                       +- WindowGroupLimit (11)
+                                          +- * Sort (10)
+                                             +- ShuffleQueryStage (9), Statistics(sizeInBytes=29.5 KiB, rowCount=240)
+                                                +- Exchange (8)
+                                                   +- WindowGroupLimit (7)
+                                                      +- * Sort (6)
+                                                         +- * Project (5)
+                                                            +- * Filter (4)
+                                                               +- Scan csv  (3)
+                              +- == Initial Plan ==
+                                 Project (24)
+                                 +- Filter (23)
+                                    +- Window (22)
+                                       +- WindowGroupLimit (21)
+                                          +- Sort (20)
+                                             +- Exchange (19)
+                                                +- WindowGroupLimit (18)
+                                                   +- Sort (17)
+                                                      +- Project (16)
+                                                         +- Filter (15)
+                                                            +- Scan csv  (3)
+
+
+(1) InMemoryTableScan
+Output [3]: [category#98, quantity_sold#110, sales_amount#380]
+Arguments: [category#98, quantity_sold#110, sales_amount#380]
+
+(2) InMemoryRelation
+Arguments: [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129, sales_amount#380], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@7fa9e773,StorageLevel(disk, memory, deserialized, 1 replicas),AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(3) Project [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129, cast((cast(quantity_sold#110 as decimal(10,0)) * unit_price#119) as decimal(20,2)) AS sales_amount#380]
+   +- *(3) Filter (id_rank#361 = 1)
+      +- Window [row_number() windowspecdefinition(transaction_id#96, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS id_rank#361], [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST]
+         +- WindowGroupLimit [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], row_number(), 1, Final
+            +- *(2) Sort [transaction_id#96 ASC NULLS FIRST, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], false, 0
+               +- ShuffleQueryStage 0
+                  +- Exchange hashpartitioning(transaction_id#96, 2), ENSURE_REQUIREMENTS, [plan_id=909]
+                     +- WindowGroupLimit [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], row_number(), 1, Partial
+                        +- *(1) Sort [transaction_id#96 ASC NULLS FIRST, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], false, 0
+                           +- *(1) Project [trim(Transaction ID#17, None) AS transaction_id#96, trim(Product Name#20, None) AS product_name#97, trim(Product Category#19, None) AS category#98, trim(Region#24, None) AS sales_region#99, cast(trim(Units Sold#21, None) as int) AS quantity_sold#110, cast(trim(Unit Price#22, None) as decimal(18,2)) AS unit_price#119, cast(gettimestamp(trim(Date#18, None), yyyy-MM-dd, TimestampType, Some(UTC), false) as date) AS transaction_date#129]
+                              +- *(1) Filter ((((((((((isnotnull(trim(Transaction ID#17, None)) AND (length(trim(Transaction ID#17, None)) > 0)) AND isnotnull(trim(Product Name#20, None))) AND (length(trim(Product Name#20, None)) > 0)) AND isnotnull(trim(Product Category#19, None))) AND (length(trim(Product Category#19, None)) > 0)) AND isnotnull(trim(Region#24, None))) AND (length(trim(Region#24, None)) > 0)) AND (cast(trim(Units Sold#21, None) as int) > 0)) AND (cast(trim(Unit Price#22, None) as decimal(18,2)) > 0.00)) AND isnotnull(cast(gettimestamp(trim(Date#18, None), yyyy-MM-dd, TimestampType, Some(UTC), false) as date)))
+                                 +- FileScan csv [Transaction ID#17,Date#18,Product Category#19,Product Name#20,Units Sold#21,Unit Price#22,Region#24] Batched: false, DataFilters: [isnotnull(trim(Transaction ID#17, None)), (length(trim(Transaction ID#17, None)) > 0), isnotnull..., Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/Volumes/Drive 1/BDA 2/Sales_Spark_Project/data/sales_dataset.csv], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<Transaction ID:string,Date:string,Product Category:string,Product Name:string,Units Sold:s...
++- == Initial Plan ==
+   Project [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129, cast((cast(quantity_sold#110 as decimal(10,0)) * unit_price#119) as decimal(20,2)) AS sales_amount#380]
+   +- Filter (id_rank#361 = 1)
+      +- Window [row_number() windowspecdefinition(transaction_id#96, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS id_rank#361], [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST]
+         +- WindowGroupLimit [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], row_number(), 1, Final
+            +- Sort [transaction_id#96 ASC NULLS FIRST, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], false, 0
+               +- Exchange hashpartitioning(transaction_id#96, 2), ENSURE_REQUIREMENTS, [plan_id=865]
+                  +- WindowGroupLimit [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], row_number(), 1, Partial
+                     +- Sort [transaction_id#96 ASC NULLS FIRST, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], false, 0
+                        +- Project [trim(Transaction ID#17, None) AS transaction_id#96, trim(Product Name#20, None) AS product_name#97, trim(Product Category#19, None) AS category#98, trim(Region#24, None) AS sales_region#99, cast(trim(Units Sold#21, None) as int) AS quantity_sold#110, cast(trim(Unit Price#22, None) as decimal(18,2)) AS unit_price#119, cast(gettimestamp(trim(Date#18, None), yyyy-MM-dd, TimestampType, Some(UTC), false) as date) AS transaction_date#129]
+                           +- Filter ((((((((((isnotnull(trim(Transaction ID#17, None)) AND (length(trim(Transaction ID#17, None)) > 0)) AND isnotnull(trim(Product Name#20, None))) AND (length(trim(Product Name#20, None)) > 0)) AND isnotnull(trim(Product Category#19, None))) AND (length(trim(Product Category#19, None)) > 0)) AND isnotnull(trim(Region#24, None))) AND (length(trim(Region#24, None)) > 0)) AND (cast(trim(Units Sold#21, None) as int) > 0)) AND (cast(trim(Unit Price#22, None) as decimal(18,2)) > 0.00)) AND isnotnull(cast(gettimestamp(trim(Date#18, None), yyyy-MM-dd, TimestampType, Some(UTC), false) as date)))
+                              +- FileScan csv [Transaction ID#17,Date#18,Product Category#19,Product Name#20,Units Sold#21,Unit Price#22,Region#24] Batched: false, DataFilters: [isnotnull(trim(Transaction ID#17, None)), (length(trim(Transaction ID#17, None)) > 0), isnotnull..., Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/Volumes/Drive 1/BDA 2/Sales_Spark_Project/data/sales_dataset.csv], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<Transaction ID:string,Date:string,Product Category:string,Product Name:string,Units Sold:s...
+,None)
+
+(3) Scan csv 
+Output [7]: [Transaction ID#17, Date#18, Product Category#19, Product Name#20, Units Sold#21, Unit Price#22, Region#24]
+Batched: false
+Location: InMemoryFileIndex [file:/Volumes/Drive 1/BDA 2/Sales_Spark_Project/data/sales_dataset.csv]
+ReadSchema: struct<Transaction ID:string,Date:string,Product Category:string,Product Name:string,Units Sold:string,Unit Price:string,Region:string>
+
+(4) Filter [codegen id : 1]
+Input [7]: [Transaction ID#17, Date#18, Product Category#19, Product Name#20, Units Sold#21, Unit Price#22, Region#24]
+Condition : ((((((((((isnotnull(trim(Transaction ID#17, None)) AND (length(trim(Transaction ID#17, None)) > 0)) AND isnotnull(trim(Product Name#20, None))) AND (length(trim(Product Name#20, None)) > 0)) AND isnotnull(trim(Product Category#19, None))) AND (length(trim(Product Category#19, None)) > 0)) AND isnotnull(trim(Region#24, None))) AND (length(trim(Region#24, None)) > 0)) AND (cast(trim(Units Sold#21, None) as int) > 0)) AND (cast(trim(Unit Price#22, None) as decimal(18,2)) > 0.00)) AND isnotnull(cast(gettimestamp(trim(Date#18, None), yyyy-MM-dd, TimestampType, Some(UTC), false) as date)))
+
+(5) Project [codegen id : 1]
+Output [7]: [trim(Transaction ID#17, None) AS transaction_id#96, trim(Product Name#20, None) AS product_name#97, trim(Product Category#19, None) AS category#98, trim(Region#24, None) AS sales_region#99, cast(trim(Units Sold#21, None) as int) AS quantity_sold#110, cast(trim(Unit Price#22, None) as decimal(18,2)) AS unit_price#119, cast(gettimestamp(trim(Date#18, None), yyyy-MM-dd, TimestampType, Some(UTC), false) as date) AS transaction_date#129]
+Input [7]: [Transaction ID#17, Date#18, Product Category#19, Product Name#20, Units Sold#21, Unit Price#22, Region#24]
+
+(6) Sort [codegen id : 1]
+Input [7]: [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129]
+Arguments: [transaction_id#96 ASC NULLS FIRST, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], false, 0
+
+(7) WindowGroupLimit
+Input [7]: [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129]
+Arguments: [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], row_number(), 1, Partial
+
+(8) Exchange
+Input [7]: [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129]
+Arguments: hashpartitioning(transaction_id#96, 2), ENSURE_REQUIREMENTS, [plan_id=909]
+
+(9) ShuffleQueryStage
+Output [7]: [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129]
+Arguments: 0
+
+(10) Sort [codegen id : 2]
+Input [7]: [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129]
+Arguments: [transaction_id#96 ASC NULLS FIRST, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], false, 0
+
+(11) WindowGroupLimit
+Input [7]: [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129]
+Arguments: [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], row_number(), 1, Final
+
+(12) Window
+Input [7]: [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129]
+Arguments: [row_number() windowspecdefinition(transaction_id#96, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS id_rank#361], [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST]
+
+(13) Filter [codegen id : 3]
+Input [8]: [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129, id_rank#361]
+Condition : (id_rank#361 = 1)
+
+(14) Project [codegen id : 3]
+Output [8]: [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129, cast((cast(quantity_sold#110 as decimal(10,0)) * unit_price#119) as decimal(20,2)) AS sales_amount#380]
+Input [8]: [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129, id_rank#361]
+
+(15) Filter
+Input [7]: [Transaction ID#17, Date#18, Product Category#19, Product Name#20, Units Sold#21, Unit Price#22, Region#24]
+Condition : ((((((((((isnotnull(trim(Transaction ID#17, None)) AND (length(trim(Transaction ID#17, None)) > 0)) AND isnotnull(trim(Product Name#20, None))) AND (length(trim(Product Name#20, None)) > 0)) AND isnotnull(trim(Product Category#19, None))) AND (length(trim(Product Category#19, None)) > 0)) AND isnotnull(trim(Region#24, None))) AND (length(trim(Region#24, None)) > 0)) AND (cast(trim(Units Sold#21, None) as int) > 0)) AND (cast(trim(Unit Price#22, None) as decimal(18,2)) > 0.00)) AND isnotnull(cast(gettimestamp(trim(Date#18, None), yyyy-MM-dd, TimestampType, Some(UTC), false) as date)))
+
+(16) Project
+Output [7]: [trim(Transaction ID#17, None) AS transaction_id#96, trim(Product Name#20, None) AS product_name#97, trim(Product Category#19, None) AS category#98, trim(Region#24, None) AS sales_region#99, cast(trim(Units Sold#21, None) as int) AS quantity_sold#110, cast(trim(Unit Price#22, None) as decimal(18,2)) AS unit_price#119, cast(gettimestamp(trim(Date#18, None), yyyy-MM-dd, TimestampType, Some(UTC), false) as date) AS transaction_date#129]
+Input [7]: [Transaction ID#17, Date#18, Product Category#19, Product Name#20, Units Sold#21, Unit Price#22, Region#24]
+
+(17) Sort
+Input [7]: [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129]
+Arguments: [transaction_id#96 ASC NULLS FIRST, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], false, 0
+
+(18) WindowGroupLimit
+Input [7]: [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129]
+Arguments: [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], row_number(), 1, Partial
+
+(19) Exchange
+Input [7]: [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129]
+Arguments: hashpartitioning(transaction_id#96, 2), ENSURE_REQUIREMENTS, [plan_id=865]
+
+(20) Sort
+Input [7]: [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129]
+Arguments: [transaction_id#96 ASC NULLS FIRST, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], false, 0
+
+(21) WindowGroupLimit
+Input [7]: [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129]
+Arguments: [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST], row_number(), 1, Final
+
+(22) Window
+Input [7]: [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129]
+Arguments: [row_number() windowspecdefinition(transaction_id#96, transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS id_rank#361], [transaction_id#96], [transaction_date#129 ASC NULLS FIRST, product_name#97 ASC NULLS FIRST, sales_region#99 ASC NULLS FIRST]
+
+(23) Filter
+Input [8]: [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129, id_rank#361]
+Condition : (id_rank#361 = 1)
+
+(24) Project
+Output [8]: [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129, cast((cast(quantity_sold#110 as decimal(10,0)) * unit_price#119) as decimal(20,2)) AS sales_amount#380]
+Input [8]: [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129, id_rank#361]
+
+(25) AdaptiveSparkPlan
+Output [8]: [transaction_id#96, product_name#97, category#98, sales_region#99, quantity_sold#110, unit_price#119, transaction_date#129, sales_amount#380]
+Arguments: isFinalPlan=true
+
+(26) HashAggregate
+Input [3]: [category#98, quantity_sold#110, sales_amount#380]
+Keys [1]: [category#98]
+Functions [3]: [partial_sum(sales_amount#380), partial_sum(quantity_sold#110), partial_count(1)]
+Aggregate Attributes [4]: [sum#1029, isEmpty#1030, sum#1031L, count#1032L]
+Results [5]: [category#98, sum#1033, isEmpty#1034, sum#1035L, count#1036L]
+
+(27) Exchange
+Input [5]: [category#98, sum#1033, isEmpty#1034, sum#1035L, count#1036L]
+Arguments: hashpartitioning(category#98, 2), ENSURE_REQUIREMENTS, [plan_id=1974]
+
+(28) HashAggregate
+Input [5]: [category#98, sum#1033, isEmpty#1034, sum#1035L, count#1036L]
+Keys [1]: [category#98]
+Functions [3]: [sum(sales_amount#380), sum(quantity_sold#110), count(1)]
+Aggregate Attributes [3]: [sum(sales_amount#380)#657, sum(quantity_sold#110)#659L, count(1)#661L]
+Results [4]: [category#98, cast(sum(sales_amount#380)#657 as decimal(22,2)) AS revenue#658, sum(quantity_sold#110)#659L AS units_sold#660L, count(1)#661L AS transactions#662L]
+
+(29) Exchange
+Input [4]: [category#98, revenue#658, units_sold#660L, transactions#662L]
+Arguments: rangepartitioning(revenue#658 DESC NULLS LAST, category#98 ASC NULLS FIRST, 2), ENSURE_REQUIREMENTS, [plan_id=1977]
+
+(30) Sort
+Input [4]: [category#98, revenue#658, units_sold#660L, transactions#662L]
+Arguments: [revenue#658 DESC NULLS LAST, category#98 ASC NULLS FIRST], true, 0
+
+(31) AdaptiveSparkPlan
+Output [4]: [category#98, revenue#658, units_sold#660L, transactions#662L]
+Arguments: isFinalPlan=false
+
+

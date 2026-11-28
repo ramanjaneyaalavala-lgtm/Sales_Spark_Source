@@ -1,0 +1,7 @@
+.DS_Store
+.idea/
+.bsp/
+target/
+project/target/
+tools/classpath.txt
+*.spark-tmp/
